@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Asnangi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --dark-blue: #0a2540;
+            --soft-bg: #f8fbff;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--soft-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 100px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 12px 0;
+        }
+
+        .navbar-brand { 
+            font-weight: 800; 
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            background: var(--primary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+
+        .register-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-card { 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 40px; 
+            border-radius: 24px; 
+            background: white; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05); 
+        }
+
+        .form-control, .form-select { 
+            border-radius: 12px; 
+            padding: 12px; 
+            border: 1px solid #e0e6ed;
+            background-color: #fcfdfe;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.1);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            box-shadow: none;
+        }
+
+        .btn-register { 
+            background: var(--primary-color);
+            border: none;
+            border-radius: 12px; 
+            padding: 14px; 
+            font-weight: 700; 
+            width: 100%; 
+            font-size: 1rem;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-register:hover:not(:disabled) {
+            background: #0056b3;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-register:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            color: white;
+        }
+
+        #alertBox {
+            display: none;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #alertBox.alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        #alertBox.alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .field-error {
+            color: #dc3545;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-icon"><i class="fas fa-tooth"></i></div>
+                ASNANGI
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold" href="marketplace.html">Marketplace</a></li>
+                </ul>
+                <a href="login.html" class="fw-bold text-decoration-none text-dark me-3">Log In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Form -->
+    <div class="register-container">
+        <div class="register-card">
+
+            <h2 class="text-center fw-extrabold mb-2" style="color: var(--dark-blue);">Create Account</h2>
+            <p class="text-center text-muted mb-4 small">Join Asnangi and start your journey today.</p>
+
+            <!-- Alert Box -->
+            <div id="alertBox" role="alert"></div>
+
+            <form id="registrationForm" novalidate>
+
+                <!-- User Type -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-uppercase">I am a:</label>
+                    <div class="d-flex gap-2">
+                        <input type="radio" class="btn-check" name="user_type" id="studentRadio" value="student" checked onchange="toggleFields()">
+                        <label class="btn btn-outline-primary flex-grow-1" for="studentRadio" style="border-radius: 10px; font-weight: 600;">
+                            <i class="fas fa-user-graduate me-1"></i> Dental Student
+                        </label>
+                        <input type="radio" class="btn-check" name="user_type" id="patientRadio" value="patient" onchange="toggleFields()">
+                        <label class="btn btn-outline-primary flex-grow-1" for="patientRadio" style="border-radius: 10px; font-weight: 600;">
+                            <i class="fas fa-user me-1"></i> Patient
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Full Name -->
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Full Name" required>
+                    <div class="field-error" id="full_name_err"></div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                    <div class="field-error" id="email_err"></div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password (min 6 characters)" required>
+                    <div class="field-error" id="password_err"></div>
+                </div>
+
+                <!-- Student Fields -->
+                <div id="studentFields">
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <select class="form-select" id="university" name="university">
+                                <option value="">University (optional)</option>
+                                <option value="Cairo University">Cairo University</option>
+                                <option value="Ain Shams University">Ain Shams University</option>
+                                <option value="Mansoura University">Mansoura University</option>
+                                <option value="Alexandria University">Alexandria University</option>
+                                <option value="Assiut University">Assiut University</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" id="academic_year" name="academic_year">
+                                <option value="">Academic Year (optional)</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                                <option value="5">5th Year</option>
+                                <option value="intern">Intern</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Fields -->
+                <div id="patientFields" style="display: none;">
+                    <div class="mb-4">
+                        <input type="tel" class="form-control" id="phone_number" name="phone_number" placeholder="Phone Number (WhatsApp)">
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-register" id="submitBtn">
+                    Get Started
+                </button>
+
+                <p class="text-center mt-3 text-muted small">
+                    Already have an account? 
+                    <a href="login.html" class="fw-bold text-primary text-decoration-none">Login</a>
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ── CONFIG ────────────────────────────────────────────────
+        // This must match your URLROOT in config.php exactly
+        const API_BASE = 'http://localhost/Asnangi/dental/public';
+
+        // ── Toggle student / patient extra fields ─────────────────
+        function toggleFields() {
+            const isStudent = document.getElementById('studentRadio').checked;
+            document.getElementById('studentFields').style.display = isStudent ? 'block' : 'none';
+            document.getElementById('patientFields').style.display = isStudent ? 'none'  : 'block';
+        }
+
+        // ── Show alert at top of form ─────────────────────────────
+        function showAlert(message, type = 'danger') {
+            const box = document.getElementById('alertBox');
+            box.textContent = message;
+            box.className = 'alert-' + type; // alert-success or alert-danger
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBox').style.display = 'none';
+        }
+
+        // ── Show error under a specific field ─────────────────────
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const err   = document.getElementById(fieldId + '_err');
+            if (field) field.classList.add('is-invalid');
+            if (err)   { err.textContent = message; err.style.display = 'block'; }
+        }
+
+        // ── Clear all errors before each new submit ───────────────
+        function clearErrors() {
+            hideAlert();
+            ['full_name', 'email', 'password'].forEach(id => {
+                const field = document.getElementById(id);
+                const err   = document.getElementById(id + '_err');
+                if (field) field.classList.remove('is-invalid');
+                if (err)   { err.textContent = ''; err.style.display = 'none'; }
+            });
+        }
+
+        // ── Button loading state ──────────────────────────────────
+        function setLoading(isLoading) {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = isLoading;
+            btn.innerHTML = isLoading
+                ? '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...'
+                : 'Get Started';
+        }
+
+        // ── MAIN: Form submit handler ─────────────────────────────
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearErrors();
+
+            // Collect all values from the form
+            const user_type     = document.querySelector('input[name="user_type"]:checked').value;
+            const full_name     = document.getElementById('full_name').value.trim();
+            const email         = document.getElementById('email').value.trim();
+            const password      = document.getElementById('password').value.trim();
+            const university    = document.getElementById('university')    ? document.getElementById('university').value    : '';
+            const academic_year = document.getElementById('academic_year') ? document.getElementById('academic_year').value : '';
+            const phone_number  = document.getElementById('phone_number')  ? document.getElementById('phone_number').value  : '';
+
+            // Build the JSON payload — must match what PHP reads
+            const payload = {
+                full_name,
+                email,
+                password,
+                user_type,
+                university,
+                academic_year,
+                phone_number
+            };
+
+            // Log payload so you can confirm data in browser console
+            console.log('Sending payload:', payload);
+
+            setLoading(true);
+
+            try {
+                const response = await fetch("http://localhost/Asnangi/dental/auth/register", {
+                    method: 'POST',
+                    // This header tells PHP the body is JSON
+                    // PHP must read it with: file_get_contents('php://input')
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // Log raw response status for debugging
+                console.log('Response status:', response.status);
+
+                // Parse JSON response from PHP
+                const result = await response.json();
+
+                // Log full result for debugging
+                console.log('Response result:', result);
+
+                if (result.success) {
+                    // Show success and redirect after 2 seconds
+                    showAlert('✅ ' + result.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+
+                } else {
+                    // Show field-level errors if present
+                    if (result.data && result.data.errors) {
+                        const errors = result.data.errors;
+                        if (errors.full_name) showFieldError('full_name', errors.full_name);
+                        if (errors.email)     showFieldError('email',     errors.email);
+                        if (errors.password)  showFieldError('password',  errors.password);
+                    }
+                    // Show general error message
+                    showAlert('❌ ' + result.message, 'danger');
+                }
+
+            } catch (error) {
+                // This fires if PHP crashes or returns non-JSON
+                console.error('Fetch error:', error);
+                showAlert('❌ Could not reach the server. Make sure XAMPP is running and the URL is correct.', 'danger');
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>

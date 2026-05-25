@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Asnangi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --dark-navy: #0a2540;
+            --accent-orange: #ff8c00;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f4f7fa;
+            padding-top: 90px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 12px 0;
+        }
+
+        .navbar-brand { font-weight: 800; color: var(--primary-blue) !important; display: flex; align-items: center; }
+        .logo-icon { background: var(--primary-blue); color: white; width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 10px; }
+
+        .user-profile-nav {
+            display: flex; align-items: center; padding: 5px 15px; background: #fff; border-radius: 50px; border: 1px solid #eee; cursor: pointer;
+        }
+        .user-profile-nav img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; margin-right: 10px; }
+
+        .tool-card {
+            border: none; border-radius: 20px; overflow: hidden; background: #fff; transition: all 0.4s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        /* تحسين شكل الـ Dropdown */
+.dropdown-menu {
+    animation: fadeIn 0.3s ease;
+}
+/* تحسينات إضافية للـ UX */
+.tag-filter {
+    transition: 0.3s;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tag-filter:hover {
+    background-color: var(--primary-blue) !important;
+    color: white !important;
+    border-color: var(--primary-blue) !important;
+}
+
+.cursor-pointer { cursor: pointer; }
+
+/* تأثير ناعم عند ظهور الكروت */
+.tool-card {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* تخصيص الـ Card ليكون أكثر عصرية */
+.price-row {
+    border-top: 1px dashed #eee;
+    padding-top: 15px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-navy);
+    transition: 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #f8faff;
+    color: var(--primary-blue);
+    padding-left: 20px; /* حركة بسيطة عند الـ Hover */
+}
+
+.user-profile-nav {
+    transition: 0.3s;
+}
+
+.user-profile-nav:hover {
+    background-color: #f8faff;
+    border-color: var(--primary-blue);
+}
+        .tool-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+        .img-container { height: 200px; position: relative; overflow: hidden; background: #e9ecef; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+        .status-badge { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; z-index: 2; }
+        .card-body { padding: 20px; }
+        .tool-category { color: var(--primary-blue); font-size: 0.7rem; font-weight: 700; margin-bottom: 5px; text-transform: uppercase; }
+        .tool-title { font-weight: 700; color: var(--dark-navy); font-size: 1.05rem; margin-bottom: 10px; height: 42px; overflow: hidden; }
+        .student-info { font-size: 0.75rem; color: #6c757d; margin-bottom: 15px; display: flex; align-items: center; }
+        
+        .price-row { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.15rem; font-weight: 800; color: var(--dark-navy); }
+        .btn-action { border-radius: 10px; padding: 8px 16px; font-weight: 700; font-size: 0.85rem; border: none; transition: 0.3s; }
+        .btn-buy { background: var(--dark-navy); color: white; }
+        .btn-swap { background: #fff5e6; color: var(--accent-orange); border: 1px solid var(--accent-orange); }
+        .btn-primary {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 123, 255, 0.25) !important;
+    background-color: #0062cc !important;
+}
+    </style>
+</head>
+<body>
+
+    <!-- استبدلي جزء الـ Nav القديم بهذا الكود -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <div class="logo-icon"><i class="fas fa-tooth"></i></div>
+            ASNANGI
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link px-3" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-3 active" href="marketplace.html">Marketplace</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="student-dashboard.html">Find Patients</a></li>
+            </ul>
+            
+            <!-- الجزء المحسن للبروفايل مع Dropdown -->
+            <div class="dropdown">
+                <div class="user-profile-nav d-flex align-items-center shadow-sm" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=100&auto=format&fit=crop" alt="User">
+                    <span class="fw-bold small me-2">Ahmed Mohamed</span>
+                    <i class="fas fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
+                </div>
+                <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2" aria-labelledby="userDropdown" style="border-radius: 15px; min-width: 200px;">
+                    <li class="px-3 py-2 border-bottom mb-2">
+                        <p class="mb-0 small fw-bold text-dark">Ahmed Mohamed</p>
+                        <p class="mb-0 text-muted" style="font-size: 0.7rem;">Level 3 Student</p>
+                    </li>
+                    <li><a class="dropdown-item py-2" href="edit-profile.html"><i class="fas fa-user-edit me-2 text-primary"></i> Edit Profile</a></li>
+                    <li><a class="dropdown-item py-2" href="student-dashboard.html"><i class="fas fa-heart me-2 text-danger"></i> My Cases</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item py-2 text-danger" href="index.html"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <p class="text-primary mb-0 fw-bold small">Student Exchange</p>
+                <h1 class="fw-800">Tools Marketplace</h1>
+            </div>
+            <!-- الكود المعدل للزر -->
+<button class="btn btn-primary px-4 py-3 shadow" 
+        style="border-radius: 15px; font-weight: 700;" 
+        data-bs-toggle="modal" 
+        data-bs-target="#sellToolModal">
+    <i class="fas fa-plus me-2"></i> Sell Your Tool
+</button>
+        </div>
+        <!-- Search & Filter Section -->
+<div class="row mb-5 justify-content-center">
+    <div class="col-lg-8">
+        <div class="search-box p-2 bg-white shadow-sm d-flex align-items-center" style="border-radius: 20px; border: 1px solid #eee;">
+            <i class="fas fa-search ms-3 text-muted"></i>
+            <input type="text" class="form-control border-0 shadow-none py-2" placeholder="Search for tools (e.g. Forceps, Articulator...)" style="font-weight: 600;">
+            <button class="btn btn-primary px-4 py-2" style="border-radius: 15px; font-weight: 700;">Search</button>
+        </div>
+        <!-- Quick Tags -->
+         <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
+    <!-- زر إظهار الكل الجديد -->
+    <span class="badge rounded-pill bg-primary text-white border px-3 py-2 cursor-pointer" onclick="showAllTools()">All Tools</span>
+    
+    <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Surgery</span>
+    <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Endodontics</span>
+    <!-- باقي الـ tags... -->
+</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 justify-content-center">
+            <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Surgery</span>
+            <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Endodontics</span>
+            <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Restorative</span>
+            <span class="badge rounded-pill bg-white text-dark border px-3 py-2 cursor-pointer tag-filter">Instruments</span>
+        </div>
+    </div>
+</div><div id="toolsContainer" class="container">
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                        <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Endodontics</p>
+                        <h5 class="tool-title">Full Rotary Files Set</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> S. Ali (Level 4)</div>
+                        <div class="price-row">
+                            <div class="price">750 <small class="text-muted" style="font-size: 0.6rem;">EGP</small></div>
+                            <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-warning text-dark">Exchange</span>
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Surgery</p>
+                        <h5 class="tool-title">Lower Molar Forceps Set</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> M. Kareem (Level 3)</div>
+                        <div class="price-row">
+                            <div class="price" style="color:var(--accent-orange)">Swap</div>
+                           <!-- ابحث عن هذا الزر وحدثه -->
+<button class="btn-action btn-swap" data-bs-toggle="modal" data-bs-target="#swapModal">Propose</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Instruments</p>
+                        <h5 class="tool-title">High Speed Handpiece</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> Y. Hany (Graduated)</div>
+                        <div class="price-row">
+                            <div class="price">1,100 <small class="text-muted">EGP</small></div>
+                           <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Education</p>
+                        <h5 class="tool-title">Nissin Typodont Model</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> H. Amr (Level 2)</div>
+                        <div class="price-row">
+                            <div class="price">800 <small class="text-muted">EGP</small></div>
+                            <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                       <img src="https://loremflickr.com/400/300/dentist,tools">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Surgery</p>
+                        <h5 class="tool-title">Stainless Extraction Pliers</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> O. Taha (Level 5)</div>
+                        <div class="price-row">
+                            <div class="price">400 <small class="text-muted">EGP</small></div>
+                            <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-warning text-dark">Exchange</span>
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Prosthetics</p>
+                        <h5 class="tool-title">Semi-Adjustable Articulator</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> N. Saad (Level 3)</div>
+                        <div class="price-row">
+                            <div class="price" style="color:var(--accent-orange)">Swap</div>
+                           <!-- ابحث عن هذا الزر وحدثه -->
+<button class="btn-action btn-swap" data-bs-toggle="modal" data-bs-target="#swapModal">Propose</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                        <img src="https://loremflickr.com/400/300/dental,equipment">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Restorative</p>
+                        <h5 class="tool-title">Composite Polishing Kit</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> L. Khalid (Level 4)</div>
+                        <div class="price-row">
+                            <div class="price">450 <small class="text-muted">EGP</small></div>
+                            <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="col-md-3">
+                <div class="card tool-card h-100">
+                    <div class="img-container">
+                        <span class="status-badge bg-success text-white">For Sale</span>
+                        <img src="https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?q=80&w=400&auto=format&fit=crop">
+                    </div>
+                    <div class="card-body">
+                        <p class="tool-category">Diagnosis</p>
+                        <h5 class="tool-title">Mouth Mirrors & Explorers</h5>
+                        <div class="student-info"><i class="fas fa-user-circle me-1 text-primary"></i> Z. Zeyad (Level 2)</div>
+                        <div class="price-row">
+                            <div class="price">250 <small class="text-muted">EGP</small></div>
+                            <button class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#toolModal">
+    Buy Now
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+<!-- Final Ultra-Modern Modal -->
+<div class="modal fade" id="toolModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius: 40px; background: #ffffff; box-shadow: 0 30px 60px rgba(0,0,0,0.12);">
+            
+            <div class="modal-body p-5">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <div id="modalCategory" class="fw-bold text-primary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1.5px;">Instruments</div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" style="font-size: 0.7rem; opacity: 0.4;"></button>
+                </div>
+
+                <!-- Main Info -->
+                <h1 id="modalTitle" class="fw-800 mb-4" style="color: #000; font-size: 2.2rem; letter-spacing: -1px; line-height: 1.1;">High Speed Handpiece</h1>
+                
+                <!-- Description Section -->
+                <div class="description-area mb-5">
+                    <p class="text-muted" style="font-size: 1.05rem; line-height: 1.7; font-weight: 400;">
+                        Carefully maintained and fully functional. This equipment meets all clinical standards for undergraduate requirements. Sterilized and ready for immediate handover.
+                    </p>
+                </div>
+
+                <!-- Info Chips: بساطة متناهية -->
+                <div class="d-flex gap-3 mb-5">
+                    <div class="px-4 py-2 border rounded-pill text-dark fw-600" style="font-size: 0.8rem; background: #f9f9f9; border-color: #eee !important;">
+                        Excellent Condition
+                    </div>
+                    <div class="px-4 py-2 border rounded-pill text-dark fw-600" style="font-size: 0.8rem; background: #f9f9f9; border-color: #eee !important;">
+                        Available Now
+                    </div>
+                </div>
+
+                <!-- Final Action Button -->
+                <div class="pt-2">
+                    <a href="https://wa.me/yournumber" class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center" 
+                       style="border-radius: 20px; font-weight: 700; font-size: 1.1rem; background: #007bff; border: none; transition: 0.4s ease; gap: 12px;">
+                        <i class="fab fa-whatsapp fs-4"></i>
+                        <span>Start Conversation</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Swap Proposal Modal -->
+<div class="modal fade" id="swapModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
+            <div class="modal-body p-5">
+                <div class="text-center mb-4">
+                    <div class="icon-box mb-3" style="width: 70px; height: 70px; background: #fff5e6; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-arrows-rotate fa-2x" style="color: #ff8c00;"></i>
+                    </div>
+                    <h2 class="fw-800">Propose a Swap</h2>
+                    <p class="text-muted">What tool are you offering in exchange for this?</p>
+                </div>
+
+                <form id="swapForm">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Your Tool Name</label>
+                        <input type="text" class="form-control py-3" style="border-radius: 15px; background: #f8faff; border: 1px solid #eee;" placeholder="e.g. Upper Molars Forceps" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Brief Description of Condition</label>
+                        <textarea class="form-control" rows="3" style="border-radius: 15px; background: #f8faff; border: 1px solid #eee;" placeholder="Excellent condition, used for 1 semester..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm" style="background: var(--accent-orange); border: none; border-radius: 15px; font-weight: 700;">
+                        Send Proposal
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal إضافة أداة جديدة -->
+<div class="modal fade" id="sellToolModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0" style="border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.15);">
+            <div class="modal-body p-5">
+                <div class="text-center mb-4">
+                    <div class="icon-box mb-3" style="width: 70px; height: 70px; background: #e7f3ff; border-radius: 20px; display: inline-flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-shopping-basket fa-2x" style="color: var(--primary-blue);"></i>
+                    </div>
+                    <h2 class="fw-800">List Your Tool</h2>
+                    <p class="text-muted">Fill in the details to list your tool in the marketplace</p>
+                </div>
+
+                <form id="sellToolForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Tool Name</label>
+                        <input type="text" class="form-control py-2" style="border-radius: 12px;" placeholder="e.g. Forceps Set" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Category</label>
+                            <select class="form-select py-2" style="border-radius: 12px;">
+                                <option>Surgery</option>
+                                <option>Endodontics</option>
+                                <option>Restorative</option>
+                                <option>Instruments</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold small">Price (EGP)</label>
+                            <input type="number" class="form-control py-2" style="border-radius: 12px;" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Upload Photo</label>
+                        <input type="file" class="form-control py-2" style="border-radius: 12px;">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 shadow-sm" style="border-radius: 15px; font-weight: 700;">
+                        Post Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function performSearch() {
+        let searchTerm = document.querySelector('.search-box input').value.toLowerCase();
+        let cards = document.querySelectorAll('.col-md-3');
+        
+        cards.forEach(card => {
+            let title = card.querySelector('.tool-title').innerText.toLowerCase();
+            let category = card.querySelector('.tool-category').innerText.toLowerCase();
+            
+            // البحث يبحث في الاسم والقسم معاً لنتائج أفضل
+            if(title.includes(searchTerm) || category.includes(searchTerm)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    // 1. تفعيل البحث عند الكتابة (Live Search)
+    document.querySelector('.search-box input').addEventListener('keyup', function(e) {
+        performSearch();
+    });
+
+    // 2. تفعيل زر البحث عند الضغط عليه
+    document.querySelector('.search-box button').addEventListener('click', function() {
+        performSearch();
+    });
+
+    // 3. فلترة الـ Tags مع إضافة ميزة "إظهار الكل"
+    document.querySelectorAll('.tag-filter').forEach(tag => {
+        tag.addEventListener('click', function() {
+            let category = this.innerText.toLowerCase();
+            let cards = document.querySelectorAll('.col-md-3');
+            
+            // إزالة التنسيق النشط عن كل الـ tags وإضافته للـ tag الحالي (اختياري لتحسين الشكل)
+            document.querySelectorAll('.tag-filter').forEach(t => t.classList.remove('bg-primary', 'text-white'));
+            this.classList.add('bg-primary', 'text-white');
+
+            cards.forEach(card => {
+                let cardCat = card.querySelector('.tool-category').innerText.toLowerCase();
+                
+                // إذا ضغط المستخدم على tag معين، نظهر الأدوات المطابقة فقط
+                if(cardCat.includes(category)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+
+    // 4. ميزة العودة لكل الأدوات (إضافة مستمع لحدث لإعادة العرض)
+    // نصيحة: يمكنك إضافة tag جديد في الـ HTML باسم "All Tools" ليعيد عرض كل الكروت
+    function showAllTools() {
+        document.querySelectorAll('.col-md-3').forEach(card => {
+            card.style.display = "block";
+        });
+        document.querySelector('.search-box input').value = ""; // تفريغ حقل البحث
+    }
+
+    // Handle Swap Form Submission
+document.getElementById('swapForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // محاكاة إرسال الطلب
+    const btn = this.querySelector('button');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+        alert('Your swap proposal has been sent to the owner!');
+        bootstrap.Modal.getInstance(document.getElementById('swapModal')).hide();
+        
+        // إعادة الزر لحالته الأصلية
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        this.reset();
+    }, 1500);
+});
+document.getElementById('sellToolForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // 1. سحب البيانات الأساسية
+    const toolName = this.querySelector('input[type="text"]').value;
+    const category = this.querySelector('select').value;
+    const price = this.querySelector('input[type="number"]').value || "0";
+    const fileInput = this.querySelector('input[type="file"]');
+    
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    // 2. معالجة الصورة المرفوعة
+    let imageSrc = 'https://loremflickr.com/400/300/dental'; // صورة افتراضية في حال لم يرفع المستخدم صورة
+    
+    if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(event) {
+            imageSrc = event.target.result; // هنا يتم تحويل الصورة لبيانات (Base64)
+            
+            // 3. بناء الكارت بعد قراءة الصورة بنجاح
+            addNewCard(imageSrc, toolName, category, price);
+            
+            // 4. إنهاء العملية وتصفير الفورم
+            finishPost(btn, originalText);
+        };
+        
+        reader.readAsDataURL(fileInput.files[0]);
+    } else {
+        // إذا لم يرفع صورة، أضف الكارت بالصورة الافتراضية فوراً
+        addNewCard(imageSrc, toolName, category, price);
+        finishPost(btn, originalText);
+    }
+});
+
+// دالة مساعدة لإنشاء الكارت (Keep your code clean)
+function addNewCard(img, name, cat, price) {
+    const toolCard = `
+        <div class="col-md-3 mb-4">
+            <div class="card tool-card h-100 shadow-sm border-0" style="border-radius: 20px; overflow: hidden;">
+                <div class="img-container" style="height: 200px;">
+                    <span class="status-badge bg-success text-white">For Sale</span>
+                    <img src="${img}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <p class="tool-category text-primary fw-bold" style="font-size: 0.7rem;">${cat}</p>
+                    <h5 class="tool-title fw-700">${name}</h5>
+                    <div class="student-info small text-muted mb-3"><i class="fas fa-user-circle me-1 text-primary"></i> You (Ahmed Mohamed)</div>
+                    <div class="price-row d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <div class="price fw-800">${price} <small>EGP</small></div>
+                        <button class="btn btn-primary btn-sm rounded-pill px-3">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    const container = document.querySelector('#toolsContainer .row.g-4');
+    container.insertAdjacentHTML('afterbegin', toolCard);
+}
+
+// دالة مساعدة لإنهاء الإجراءات
+function finishPost(btn, originalText) {
+    alert('Great! Your tool is now visible to other students.');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('sellToolModal'));
+    modal.hide();
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+    document.getElementById('sellToolForm').reset();
+}
+
+</script>
+</body>
+</html>

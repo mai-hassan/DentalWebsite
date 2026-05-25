@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Details - Asnangi</title>
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        .primary-text { color: #007bff !important; }
+        .rounded-card { border-radius: 15px !important; transition: transform 0.3s; }
+        .xray-img { width: 100%; border-radius: 10px; cursor: zoom-in; border: 2px solid #eee; }
+        .xray-img:hover { transform: scale(1.02); border-color: #007bff; }
+        .btn-book { background-color: #007bff; border: none; padding: 15px; border-radius: 50px; font-weight: 600; transition: 0.3s; }
+        .btn-book:hover { background-color: #0056b3; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,123,255,0.3); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-light bg-white shadow-sm py-3 px-4 mb-4">
+        <div class="container">
+            <!-- الربط بصفحة الداش بورد الخاصة بالطالب -->
+            <a class="navbar-brand fw-bold primary-text" href="student-dashboard.html">
+                <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+            </a>
+            <span class="badge bg-primary rounded-pill px-3 py-2">Case #1204</span>
+        </div>
+    </nav>
+
+    <div class="container py-2">
+        <div class="row g-4">
+            <!-- Left Side: Patient Summary -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-card p-4 text-center h-100">
+                    <div class="bg-light rounded-circle d-inline-block p-4 mb-3 mx-auto" style="width: 120px; height: 120px;">
+                        <i class="fas fa-user-injured fa-3x text-primary"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1">Patient #1204</h4>
+                    <p class="text-muted small"><i class="fas fa-map-marker-alt me-1"></i> Luxor, Egypt</p>
+                    <hr>
+                    <div class="text-start mb-4">
+                        <p class="mb-2 text-secondary"><strong>Age:</strong> 45 Years</p>
+                        <p class="mb-2 text-secondary"><strong>Gender:</strong> Male</p>
+                        <p class="mb-0 text-secondary"><strong>Status:</strong> <span class="text-success fw-bold">Available</span></p>
+                    </div>
+                    <!-- الربط بصفحة النجاح عند الحجز -->
+                    <a href="success.html" class="btn btn-book text-white w-100 shadow-sm">
+                        Book This Case
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Medical Details -->
+            <div class="col-md-8">
+                <!-- Diagnosis Section -->
+                <div class="card border-0 shadow-sm rounded-card p-4 mb-4">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Diagnosis & Treatment</h5>
+                    <p class="text-secondary leading-relaxed">
+                        Needs a Root Canal treatment for the lower molar. The patient experiences sharp pain during cold drinks and at night. No previous medical conditions or allergies reported. 
+                    </p>
+                    
+                    <h5 class="fw-bold mt-4 mb-3 border-bottom pb-2 text-primary">Medical Records (X-Rays)</h5>
+                    <div class="row g-3">
+                        <!-- تم استخدام روابط صور حقيقية للأشعة لضمان ظهورها -->
+                        <div class="col-sm-6 text-center">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=400" 
+                                 class="xray-img" alt="Dental X-Ray">
+                            <p class="small text-muted mt-2">Frontal View</p>
+                        </div>
+                        <div class="col-sm-6 text-center">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=400" 
+                                 class="xray-img" alt="Dental X-Ray">
+                            <p class="small text-muted mt-2">Side View</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes Section -->
+                <div class="card border-0 shadow-sm rounded-card p-4">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">Student Notes</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-calendar-alt text-primary me-3"></i> 
+                            <span>Available on: <strong>Sundays & Tuesdays</strong></span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-hospital-user text-primary me-3"></i> 
+                            <span>Location: <strong>College Dental Clinics (Luxor University)</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

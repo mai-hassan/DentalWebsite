@@ -1,0 +1,236 @@
+
+/* الألوان الأساسية للمشروع */
+:root {
+    --main-blue: #007bff; /* اللون الأزرق اللي في الصورة */
+    --dark-blue: #0056b3;
+    --bg-light: #f8f9fa;
+    --primary-text: #0056b3;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+}
+
+.primary-text {
+    color: var(--primary-text);
+}
+
+.secondary-bg {
+    background-color: #e7f1ff;
+}
+
+.rounded-card {
+    border-radius: 15px;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--main-blue) !important;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Sidebar Styling */
+#sidebar-wrapper {
+    min-height: 100vh;
+    margin-left: -15rem;
+    transition: margin 0.25s ease-out;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+    color: var(--main-blue);
+}
+
+#sidebar-wrapper .list-group {
+    width: 15rem;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -15rem;
+    }
+}
+
+.list-group-item.active {
+    background-color: transparent !important;
+    color: var(--main-blue) !important;
+    border-left: 5px solid var(--main-blue);
+    border-bottom: none !important;
+}
+
+/* ألوان إضافية لصفحة البحث */
+.bg-soft-blue {
+    background-color: #e7f1ff;
+}
+
+.patient-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.patient-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.form-select, .form-control {
+    padding: 12px;
+    font-size: 0.9rem;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* تنسيقات خاصة بالفورم وإضافة الحالات */
+.form-label {
+    font-weight: 600;
+    color: #444;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #fff !important;
+    border-color: var(--main-blue) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.1);
+    outline: 0;
+}
+
+/* تنسيق العناوين الجانبية جوه الفورم */
+h5.border-bottom {
+    color: var(--dark-blue);
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* تحسين شكل زرار رفع الملفات */
+input[type="file"]::file-selector-button {
+    background-color: var(--main-blue);
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: var(--dark-blue);
+}
+
+/* المسافات بين الـ Sections */
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+/* --- Admin Dashboard Specific Styles --- */
+
+/* ستايل شريط التنقل العلوي للأدمن */
+.navbar-dark.bg-dark {
+    background-color: #1a1d20 !important; /* لون أسود احترافي */
+}
+
+/* ستايل القائمة الجانبية للأدمن */
+.list-group-item {
+    border: none;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.3s ease;
+}
+
+.list-group-item.active {
+    background-color: #e7f1ff !important;
+    color: var(--main-blue) !important;
+    border-right: 4px solid var(--main-blue) !important;
+    font-weight: 600;
+}
+
+.list-group-item:hover:not(.active) {
+    background-color: #f8f9fa;
+    color: var(--main-blue);
+    padding-left: 25px; /* حركة بسيطة عند الوقوف بالماوس */
+}
+
+/* تنسيق جدول المستخدمين */
+.table thead th {
+    background-color: #f8f9fa;
+    color: #666;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #eee;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.02);
+}
+
+/* تنسيق مفتاح التبديل (Permissions Switch) */
+.form-switch .form-check-input {
+    width: 2.5em;
+    height: 1.25em;
+    cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--main-blue);
+    border-color: var(--main-blue);
+}
+
+.alert-info {
+    background-color: #f0f7ff;
+    border-left: 4px solid var(--main-blue);
+}
+
+/* الأزرار الدائرية الصغيرة (Edit / Delete) */
+.btn-outline-secondary:hover {
+    background-color: #f8f9fa;
+    color: var(--main-blue);
+}
+
+.btn-outline-danger:hover {
+    background-color: #fff5f5;
+    color: #dc3545;
+}
+/* Success Page Animation */
+.success-icon {
+    animation: scaleUp 0.5s ease-out forwards;
+}
+
+@keyframes scaleUp {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.text-success {
+    color: #28a745 !important;
+}

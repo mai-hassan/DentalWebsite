@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Asnangi</title>
+    <!-- Fonts & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --soft-bg: #f8f9fc;
+            --dark-navy: #0a2540;
+            --glass-white: rgba(255, 255, 255, 0.9);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--soft-bg); 
+            color: var(--dark-navy);
+        }
+
+        /* Header Gradient Section */
+        .profile-header-bg {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            height: 250px;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            margin-bottom: -100px;
+        }
+
+        .header-content {
+            padding-top: 50px;
+            color: white;
+        }
+
+        /* Profile Card Styling */
+        .profile-card {
+            background: var(--glass-white);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            color: var(--dark-navy);
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary-blue);
+            background: #eef6ff;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #e2e8f0;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .form-control[readonly] {
+            background-color: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #94a3b8;
+        }
+
+        /* Upload Area */
+        .verify-section {
+            border: 2px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 40px 20px;
+            background: #f8fafc;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .verify-section:hover {
+            border-color: var(--primary-blue);
+            background: #f0f7ff;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .btn-save {
+            background: var(--primary-blue);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 16px;
+            font-weight: 700;
+            border: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(0, 123, 255, 0.3);
+            background: #006ae0;
+        }
+
+        .btn-back {
+            color: #64748b;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover { color: var(--dark-navy); }
+
+        /* Avatar Styling */
+        .profile-avatar-container {
+            position: relative;
+            width: 120px;
+            margin: 0 auto 30px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 35px;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .edit-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: var(--primary-blue);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+   <!-- أضف هذا الجزء في بداية الـ body مباشرة قبل الـ profile-header-bg -->
+<nav class="navbar navbar-expand-lg position-absolute w-100 mt-3" style="z-index: 10;">
+    <div class="container">
+        <a class="btn btn-light btn-sm rounded-pill px-3 fw-bold shadow-sm" href="student-dashboard.html">
+            <i class="fas fa-chevron-left me-1"></i> Dashboard
+        </a>
+        <div class="ms-auto text-white">
+            <span class="small opacity-75">DentConnect / Settings</span>
+        </div>
+    </div>
+</nav>
+
+<!-- باقي الكود كما هو مع تعديل بسيط في الهيدر لزيادة المسافة -->
+<div class="profile-header-bg">
+    <div class="container header-content text-center">
+        <!-- أضفت مسافة بسيطة هنا (mt-4) عشان البار اللي فوق -->
+        <h2 class="fw-800 mt-4">Account Settings</h2>
+        <p class="opacity-75">Update your professional profile and academic status</p>
+    </div>
+</div>
+
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="profile-card">
+                    <!-- Avatar Section -->
+                    <div class="profile-avatar-container">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=200&auto=format&fit=crop" class="profile-img" alt="Profile">
+                        <div class="edit-badge"><i class="fas fa-camera"></i></div>
+                    </div>
+
+                    <form>
+                        <!-- Personal Info -->
+                        <div class="section-title">
+                            <i class="fas fa-user"></i> Personal Information
+                        </div>
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label">FULL NAME</label>
+                                <input type="text" class="form-control" value="Manar Student" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">UNIVERSITY EMAIL</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0" style="border-radius: 16px 0 0 16px;"><i class="far fa-envelope text-muted"></i></span>
+                                    <input type="email" class="form-control border-start-0" placeholder="name@univ.edu.eg" style="border-radius: 0 16px 16px 0;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Academic Info -->
+                        <div class="section-title">
+                            <i class="fas fa-graduation-cap"></i> Academic Details
+                        </div>
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label">UNIVERSITY</label>
+                                <input type="text" class="form-control" value="Cairo University" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">CURRENT ACADEMIC YEAR</label>
+                                <select class="form-select">
+                                    <option selected>3rd Year</option>
+                                    <option>4th Year</option>
+                                    <option>5th Year</option>
+                                    <option>Internship</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Verification -->
+                        <div class="section-title">
+                            <i class="fas fa-id-card"></i> Identity Verification
+                        </div>
+                        <p class="small text-muted mb-4">Upload a high-quality scan or photo of your <b>Student ID Card</b> for account verification.</p>
+                        
+                        <div class="verify-section text-center mb-5">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h6 class="fw-bold mb-1">Click to upload or drag & drop</h6>
+                            <p class="extra-small text-muted mb-3">JPG, PNG or PDF (Maximum size: 2MB)</p>
+                            <input type="file" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" style="cursor: pointer;">
+                            <div class="mt-2">
+                                <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">ID_Card_Draft.jpg</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex align-items-center justify-content-between">
+                            <a href="student-dashboard.html" class="btn-back">
+                                <i class="fas fa-arrow-left me-2"></i> Return to Dashboard
+                            </a>
+                            <button type="submit" class="btn-save">
+                                <i class="fas fa-check-circle me-2"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

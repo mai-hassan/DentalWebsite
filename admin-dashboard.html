@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Asnangi</title>
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; margin: 0; }
+        .sidebar { height: 100vh; background: #fff; border-right: 1px solid #eee; padding: 20px; position: fixed; width: 250px; z-index: 1000; }
+        .main-content { margin-left: 250px; padding: 40px; }
+        .nav-link { color: #666; padding: 12px; border-radius: 10px; margin-bottom: 5px; display: block; text-decoration: none; transition: 0.3s; }
+        .nav-link.active { background: #e7f1ff; color: #007bff; font-weight: 600; border-right: 4px solid #007bff; }
+        .nav-link:hover { background: #f8f9fa; color: #007bff; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .logo-link { text-decoration: none; display: block; }
+        .status-active { color: #28a745; font-weight: 600; }
+        /* تحسين شكل السويتش */
+        .form-check-input:checked { background-color: #007bff; border-color: #007bff; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- اللوجو مربوط بالصفحة الرئيسية index.html -->
+        <a href="index.html" class="logo-link mb-5 px-3">
+            <h4 class="fw-bold text-primary mb-1"><i class="fas fa-tooth me-2"></i>ASNANGI</h4>
+            <span class="badge bg-primary">Admin Panel</span>
+        </a>
+
+        <nav>
+            <!-- إدارة المستخدمين (نفس الصفحة) -->
+            <a href="admin-dashboard.html" class="nav-link active">
+                <i class="fas fa-users-cog me-2"></i> Manage Users
+            </a>
+            
+            <!-- التحليلات مربوطة بصفحة about.html -->
+            <a href="about.html" class="nav-link">
+                <i class="fas fa-chart-pie me-2"></i> System Analytics
+            </a>
+
+            <!-- الملف الشخصي مربوط بـ student-profile.html -->
+            <a href="student-profile.html" class="nav-link">
+                <i class="fas fa-user-circle me-2"></i> My Profile
+            </a>
+
+            <hr class="my-4">
+            
+            <!-- تسجيل الخروج مربوط بـ login.html -->
+            <a href="login.html" class="nav-link text-danger">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">User Permissions</h2>
+            <!-- زرار إضافة مستخدم مربوط بـ register.html -->
+            <a href="register.html" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+                <i class="fas fa-plus me-2"></i> Add New User
+            </a>
+        </div>
+
+        <!-- Global Settings Card -->
+        <div class="card p-4 mb-4" style="background: #f8fbff; border: 1px solid #e1eeff;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold text-dark mb-1">Global Group Permissions</h5>
+                    <p class="text-muted small mb-0">Control who can add members to groups.</p>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked style="width: 45px; height: 22px; cursor: pointer;">
+                    <label class="form-check-label ms-2" for="flexSwitchCheckChecked">Only Admins can add members</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table Card -->
+        <div class="card p-4">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="text-muted small text-uppercase">
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle p-2 me-3 text-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user text-primary"></i>
+                                    </div>
+                                    <span class="fw-bold">Habiba Hani</span>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-info text-dark px-3">Student</span></td>
+                            <td><span class="status-active"><i class="fas fa-circle small me-1"></i> Active</span></td>
+                            <td class="text-end">
+                                <!-- أيقونة التعديل مربوطة بـ edit-profile.html -->
+                                <a href="edit-profile.html" class="btn btn-sm btn-light me-2"><i class="fas fa-edit text-primary"></i></a>
+                                <!-- أيقونة المسح مربوطة بـ success.html -->
+                                <a href="success.html" class="btn btn-sm btn-light text-danger"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (ضروري جداً لتشغيل الـ Toggle والروابط التفاعلية) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
